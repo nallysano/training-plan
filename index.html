@@ -248,7 +248,7 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="eyebrow">Trainingsplan · v16 · 26.12.2026</p>
+    <p class="eyebrow">Trainingsplan · v17 · 26.12.2026</p>
     <h1>腰腹 · 臀腿 · 肩背手臂</h1>
     <p class="sub">每次先做「必做」，约 20 分钟；有时间再加做</p>
     <div class="stage"><span>左肩</span><button data-s="rehab">过头不舒服</button><button data-s="full">完全没事</button></div>
@@ -277,14 +277,22 @@
 
     <div class="block">
       <div class="block-head"><h3>一周怎么排</h3></div>
-      <p class="block-note">不按星期几，按顺序 A → B → C 接着练。断了就从断的地方继续，不用补。</p>
-      <div class="card"><ul>
-        <li><b>目标是每周 2 次力量</b>，再加芭蕾。状态好可以练 3 次</li>
-        <li><b>芭蕾算一次运动</b>，但不能代替 A 和 B，它练不到背和上臂后侧</li>
+      <p class="block-note">每周 3 次力量，周末一次芭蕾。练腿的两天之间、芭蕾之前，都留了恢复时间。</p>
+      <table>
+        <tr><th>哪天</th><th>练什么</th></tr>
+        <tr><td><b>周一</b></td><td>B 肩背 + 肩膀稳定</td></tr>
+        <tr><td><b>周二</b></td><td>A 臀腿</td></tr>
+        <tr><td><b>周三</b></td><td>休息，或盆底、肩膀稳定</td></tr>
+        <tr><td><b>周四</b></td><td>C 腰腹，加臀部加练</td></tr>
+        <tr><td><b>周五</b></td><td>休息，或盆底</td></tr>
+        <tr><td><b>周六、周日</b></td><td>一天芭蕾，另一天休息、肩膀稳定或轻松跑步</td></tr>
+      </table>
+      <div class="card" style="margin-top:14px"><ul>
+        <li><b>前两周每个动作只做 1 组</b>，第 3 周没有不舒服再做满</li>
+        <li><b>漏了一次</b>：顺延一天，但 A 和 C 之间隔一天，芭蕾前一天不练 A、C</li>
+        <li><b>这周只能练两次</b>：先练顶部提示的那两个</li>
         <li><b>Barre 可以顶替一次 C</b>。平板、俯卧撑和举手小幅振动先跳过</li>
         <li><b>间歇</b>：连续 4 周没生病、力量也稳定练了再加，每周最多 1 次</li>
-        <li>芭蕾、Barre 或长跑后第二天腿酸，就练 B，别练 A、C</li>
-        <li>A 和 C 之间至少隔一天</li>
       </ul></div>
     </div>
 
@@ -346,7 +354,7 @@
 
     <div class="block">
       <div class="block-head"><h3>能看到什么变化</h3></div>
-      <p class="block-note">前提是每周能练到 2 次。</p>
+      <p class="block-note">前提是每周至少练 2 次，3 次更好。</p>
       <table>
         <tr><th>目标</th><th>大约多久</th><th>说明</th></tr>
         <tr><td><b>背部和体态</b></td><td>4–8 周</td><td>通常最先有感觉</td></tr>
@@ -691,7 +699,6 @@ const DAYS = {
     blocks:[
       {h:"先热身膝盖", note:"<b>练 A 或 C 之前都做。</b>先原地走 1 分钟，全程不应该疼。", ex:["kext","clam","mini"]},
       {h:"必做", must:true, note:"先做下腹和侧腰，再练臀腿。", ex:["deadbug","suitcase","rdl","bridge","squat"]},
-      {h:"背部加练", note:"<b>尽量做。</b>加上 B 天，肩胛骨附近一周能练两次。左肩酸胀就跳过。", ex:["wrow"]},
       {h:"有时间再加", note:"选 1–2 个就行。", ex:["sidelift","legdrop"]},
       {h:"拉伸", note:"练完再做。", ex:["st1","st2","st3"]}
     ]},
@@ -709,6 +716,7 @@ const DAYS = {
     blocks:[
       {h:"先热身膝盖", note:"<b>练 A 或 C 之前都做。</b>先原地走 1 分钟，全程不应该疼。", ex:["kext","clam","mini"]},
       {h:"必做", must:true, note:"反向卷腹练下腹，侧卧双腿抬和哑铃侧屈练侧腰。", ex:["revcurl","sidedouble","sidebend","stand1","lunge"]},
+      {h:"背部加练", note:"<b>尽量做。</b>加上 B 天，肩胛骨附近一周能练两次。左肩酸胀就跳过。", ex:["wrow"]},
       {only:"full", h:"手臂背部加练", note:"<b>B 天练满 4 周、左肩没反应再加。</b>这样上臂后侧和背部每周各约 6 组。", ex:["row","kick"]},
       {h:"有时间再加", note:"练骨盆不跟着转，不压肩。", ex:["fallout"]},
       {h:"臀部加练", note:"<b>想要臀部更饱满，一周至少做一次这组。</b>没时间就挪到第二天。", ex:["bridge","sidelift"]},
@@ -885,15 +893,15 @@ function renderStage(){
 document.querySelectorAll(".stage button").forEach(b=>{ b.onclick = ()=>setStage(b.dataset.s); });
 renderStage();
 
-/* 按打卡记录提示下次练什么 */
+/* 按打卡记录提示下次练什么：周一 B → 周二 A → 周四 C */
 function renderNext(){
-  const order = ["A 天","B 天(胸椎)","C 天"], name = ["A 臀腿","B 肩背","C 腰腹"];
+  const order = ["B 天(胸椎)","A 天","C 天"], name = ["B 肩背","A 臀腿","C 腰腹"];
   const log = lsGet(LS_LOG, []).filter(e=>order.includes(e.type)).sort((a,b)=>a.date.localeCompare(b.date));
   const el = document.getElementById("next");
-  if(!log.length){ el.innerHTML = "从 <b>A 臀腿</b> 开始，然后 B、C 轮流。"; return; }
+  if(!log.length){ el.innerHTML = "从 <b>B 肩背</b> 开始，然后 A、C 轮流。"; return; }
   const last = log[log.length-1], i = order.indexOf(last.type);
   const days = Math.round((new Date(todayStr()+"T12:00:00") - new Date(last.date+"T12:00:00"))/864e5);
-  let t = `上次 ${name[i]}（${days<=0?"今天":days+" 天前"}），下次练 <b>${name[(i+1)%3]}</b>。`;
+  let t = `上次 ${name[i]}（${days<=0?"今天":days+" 天前"}），下次练 <b>${name[days >= 7 ? 0 : (i+1)%3]}</b>。`;
   if(days >= 14) t += "停得比较久：每个动作先做 1 组，重量退两档，练 2–3 次再恢复。";
   else if(days >= 7) t += "停了一周多：第一次每个动作做 1 组，重量退一档。";
   el.innerHTML = t;
@@ -1242,7 +1250,7 @@ function renderTracker(){
       <div class="quick">
         ${TRAIN_TYPES.map(t => `<button class="${todayTypes.includes(t)?'on':''}" onclick="toggleLog('${t}')">${LABEL[t]||t}</button>`).join("")}
       </div>
-      <div class="streak">近 7 天力量 <em>${recentTrainCount}</em> / 2 次 · 芭蕾 <em>${recentBallet}</em> 次</div>
+      <div class="streak">近 7 天力量 <em>${recentTrainCount}</em> / 3 次 · 芭蕾 <em>${recentBallet}</em> 次</div>
     </div>
 
     <div class="block">
